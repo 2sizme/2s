@@ -42,7 +42,7 @@ const CONFIG = {
     account: "",           // Điền STK vào đây nếu muốn hiện thêm nút Copy STK
     owner: "TO ANH TU",
     note: "QR nhận tiền từ mọi ứng dụng chuyển tiền",
-    qrImage: "assets/qr.jpg?v=2"
+    qrImage: "assets/qr.jpg?v=3"
   }
 };
 

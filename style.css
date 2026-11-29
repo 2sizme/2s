@@ -844,13 +844,14 @@ button, input {
 .qr-thumb {
   width: 108px;
   height: 108px;
-  padding: 6px;
-  border-radius: 14px;
-  border: 1px solid rgba(217, 249, 157, 0.28);
-  background: #edf2ea;
+  padding: 5px;
+  border-radius: 16px;
+  border: 1px solid rgba(217, 249, 157, 0.35);
+  background: linear-gradient(145deg, #f2fbe0, #e2f5be);
+  box-shadow: 0 8px 22px rgba(10, 24, 12, 0.25);
   cursor: zoom-in;
   flex-shrink: 0;
-  filter: brightness(0.92);
+  filter: brightness(0.96);
   transition: transform 0.2s, filter 0.2s;
 }
 
@@ -922,9 +923,9 @@ button, input {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  background: #f4f7f2;
-  padding: 10px;
-  border-radius: 14px;
+  background: linear-gradient(145deg, #f2fbe0, #e2f5be);
+  padding: 8px;
+  border-radius: 16px;
 }
 
 .modal-box p {
