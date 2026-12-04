@@ -357,7 +357,7 @@ playBtn.onclick = () => {
     () => document.fonts ? document.fonts.ready : Promise.resolve(),
     () => Promise.all([waitImg(document.getElementById("avatar")), waitImg(document.getElementById("payQr"))]),
     waitBgMedia,
-    () => new Promise(r => setTimeout(r, 480))
+    () => new Promise(r => setTimeout(r, 700))
   ];
 
   let doneCount = 0;

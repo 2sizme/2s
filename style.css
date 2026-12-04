@@ -356,57 +356,57 @@ body.loading .dossier-layout {
 }
 
 body.loaded .profile-card {
-  animation: glassIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards;
+  animation: glassIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards;
 }
 
 body.loaded .profile-card > .avatar-block {
-  animation: popIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+  animation: popIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.16s backwards;
 }
 
 body.loaded .profile-card > .identity-block {
-  animation: riseSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+  animation: riseSoft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.25s backwards;
 }
 
 body.loaded .profile-card > .bio-statement {
-  animation: riseSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.29s backwards;
+  animation: riseSoft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
 }
 
 body.loaded .profile-card > .dossier-details {
-  animation: riseSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s backwards;
+  animation: riseSoft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.39s backwards;
 }
 
 body.loaded .profile-card > .music {
-  animation: riseSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.44s backwards;
+  animation: riseSoft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.47s backwards;
 }
 
 body.loaded .dossier-main > .section-card:nth-child(1) {
-  animation: glassIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards;
+  animation: glassIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards;
 }
 
 body.loaded .dossier-main > .section-card:nth-child(2) {
-  animation: glassIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
+  animation: glassIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
 }
 
 body.loaded .projects-grid .project:nth-child(1) {
-  animation: riseSoft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.32s backwards;
+  animation: riseSoft 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.34s backwards;
 }
 
 body.loaded .projects-grid .project:nth-child(2) {
-  animation: riseSoft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.40s backwards;
+  animation: riseSoft 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.43s backwards;
 }
 
 body.loaded .payment-card {
-  animation: riseSoft 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.44s backwards;
+  animation: riseSoft 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.46s backwards;
 }
 
 body.loaded .dossier-footer {
-  animation: riseSoft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards;
+  animation: riseSoft 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards;
 }
 
 @keyframes glassIn {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.93);
+    transform: translateY(44px) scale(0.92);
   }
   to {
     opacity: 1;
@@ -417,7 +417,7 @@ body.loaded .dossier-footer {
 @keyframes popIn {
   from {
     opacity: 0;
-    transform: scale(0.72) translateY(14px);
+    transform: scale(0.68) translateY(16px);
   }
   to {
     opacity: 1;
@@ -428,7 +428,7 @@ body.loaded .dossier-footer {
 @keyframes riseSoft {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
