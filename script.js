@@ -302,3 +302,97 @@ playBtn.onclick = () => {
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
 };
+
+/* Minimal Circular Preloader: wait until assets & background media are ready */
+(function initPreloader() {
+  const preloader = document.getElementById("preloader");
+  const loaderArc = document.getElementById("loaderArc");
+  const loaderPct = document.getElementById("loaderPct");
+  if (!preloader) {
+    document.body.classList.remove("loading");
+    document.body.classList.add("loaded");
+    return;
+  }
+
+  const CIRCUMFERENCE = 138.23; // 2 * Math.PI * 22
+  let finished = false;
+  let shownPct = 0;
+
+  function setProgress(pct) {
+    const clamped = Math.max(shownPct, Math.min(100, Math.round(pct)));
+    shownPct = clamped;
+    if (loaderArc) {
+      // Leave a minimal steady tail until 100%, then close the full circle
+      const fillRatio = clamped === 100 ? 1 : 0.16 + (clamped / 100) * 0.72;
+      loaderArc.style.strokeDashoffset = (CIRCUMFERENCE * (1 - fillRatio)).toFixed(2);
+    }
+    if (loaderPct) loaderPct.textContent = clamped + "%";
+  }
+
+  function waitImg(img) {
+    if (!img || !img.src || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+    return new Promise((resolve) => {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
+  }
+
+  function waitBgMedia() {
+    if (!CONFIG.bgMedia) return Promise.resolve();
+    const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(CONFIG.bgMedia);
+    if (!isVideo) return waitImg(document.getElementById("bgImage"));
+
+    const v = document.getElementById("bgVideo");
+    if (!v || v.readyState >= 3) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => resolve();
+      v.addEventListener("canplay", done, { once: true });
+      v.addEventListener("loadeddata", done, { once: true });
+      v.addEventListener("error", done, { once: true });
+    });
+  }
+
+  const tasks = [
+    () => document.readyState === "complete" ? Promise.resolve() : new Promise(r => window.addEventListener("load", r, { once: true })),
+    () => document.fonts ? document.fonts.ready : Promise.resolve(),
+    () => Promise.all([waitImg(document.getElementById("avatar")), waitImg(document.getElementById("payQr"))]),
+    waitBgMedia,
+    () => new Promise(r => setTimeout(r, 480))
+  ];
+
+  let doneCount = 0;
+  setProgress(12);
+
+  const allReady = Promise.all(tasks.map((run) =>
+    run().then(() => {
+      doneCount++;
+      setProgress(12 + (doneCount / tasks.length) * 82);
+    })
+  ));
+
+  function reveal() {
+    if (finished) return;
+    finished = true;
+    setProgress(100);
+    const bgVideo = document.getElementById("bgVideo");
+    if (bgVideo && !bgVideo.hidden) bgVideo.play().catch(() => {});
+
+    // 1) Let 100% ring close cleanly, then fade out dark preloader to reveal meadow
+    setTimeout(() => {
+      preloader.classList.add("done");
+      // 2) Trigger profile entrance AFTER preloader fades halfway so every card animation is visible
+      setTimeout(() => {
+        document.body.classList.remove("loading");
+        document.body.classList.add("loaded");
+      }, 240);
+      setTimeout(() => preloader.remove(), 750);
+    }, 260);
+  }
+
+  // Fallback cap (10s) so slow networks or mobile Low Power Mode never freeze the page
+  const safetyTimer = setTimeout(reveal, 10000);
+  allReady.then(() => {
+    clearTimeout(safetyTimer);
+    reveal();
+  });
+})();

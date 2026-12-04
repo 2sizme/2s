@@ -11,7 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
+  <!-- Minimal Circular Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite" aria-label="Đang tải trang">
+    <div class="circular-loader">
+      <svg class="circular-svg" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="circular-track" cx="28" cy="28" r="22" />
+        <circle class="circular-arc" id="loaderArc" cx="28" cy="28" r="22" />
+      </svg>
+      <span class="circular-pct mono" id="loaderPct">0%</span>
+    </div>
+  </div>
+
   <!-- Animated background layer (supports custom GIF/video in CONFIG.bgMedia + built-in liquid spring-green motion) -->
   <div class="bg-scene" id="bgScene" aria-hidden="true">
     <img id="bgImage" class="bg-media" alt="" hidden>
